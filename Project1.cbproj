@@ -110,7 +110,7 @@
             <BuildOrder>0</BuildOrder>
         </CppCompile>
         <CppCompile Include="Unit1.cpp">
-            <Form>frmHaupt</Form>
+            <Form>hauptFormular</Form>
             <FormType>dfm</FormType>
             <DependentOn>Unit1.h</DependentOn>
             <BuildOrder>1</BuildOrder>

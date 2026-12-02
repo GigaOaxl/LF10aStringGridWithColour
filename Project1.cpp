@@ -6,7 +6,7 @@
 #pragma hdrstop
 #include <tchar.h>
 //---------------------------------------------------------------------------
-USEFORM("Unit1.cpp", frmHaupt);
+USEFORM("Unit1.cpp", hauptFormular);
 //---------------------------------------------------------------------------
 int WINAPI _tWinMain(HINSTANCE, HINSTANCE, LPTSTR, int)
 {
@@ -15,7 +15,7 @@ int WINAPI _tWinMain(HINSTANCE, HINSTANCE, LPTSTR, int)
 		Application->Initialize();
 		Application->MainFormOnTaskBar = true;
 		Application->Title = "Farbiges Zahlenraster";
-		Application->CreateForm(__classid(TfrmHaupt), &frmHaupt);
+		Application->CreateForm(__classid(THauptFormular), &hauptFormular);
 		Application->Run();
 	}
 	catch (Exception &exception)

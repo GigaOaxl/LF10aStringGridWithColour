@@ -22,23 +22,23 @@ eigene Zeichnen von Zellen im Ereignis `OnDrawCell` des `TStringGrid`.
 
 | Nr.  | Anforderung (Aufgabe) | Umsetzung | Status |
 |------|-----------------------|-----------|--------|
-| F01  | Ein StringGrid mit 10 × 10 Zellen. | `sgrTabelle`, 10 × 10 Zellen plus graue Kopfzeile/-spalte mit 1–10 | umgesetzt, Test in der IDE offen |
+| F01  | Ein StringGrid mit 10 × 10 Zellen. | `zahlenTabelle`, 10 × 10 Zellen plus graue Kopfzeile/-spalte mit 1–10 | umgesetzt, Test in der IDE offen |
 | F02  | Zufallszahlen zwischen 1 und 100. | `Random(100) + 1`, `Randomize()` beim Start | umgesetzt, Test in der IDE offen |
-| F03  | Grüne, gelbe und rote Zellen: 1–29 grün, 30–69 gelb, 70–100 rot. | `farbeFuerZahl()` + `sgrTabelleDrawCell` | umgesetzt, Test in der IDE offen |
-| F04  | Button zum Erzeugen neuer Zahlen. | `btnNeueZahlen` „Neue Zahlen“ | umgesetzt, Test in der IDE offen |
-| F05  | Button zum Leeren des StringGrid. | `btnLeeren` „Tabelle leeren“ | umgesetzt, Test in der IDE offen |
-| F06  | Anzeige einer Zahl durch Mausklick. | `lblAuswahl` unter der Tabelle, Ereignis `OnSelectCell` | umgesetzt, Test in der IDE offen |
-| F07  | Ermittlung der größten Zahl. | `auswerten().groesste`, `lblGroesste` | umgesetzt, Test in der IDE offen |
-| F08  | Ermittlung der kleinsten Zahl. | `auswerten().kleinste`, `lblKleinste` | umgesetzt, Test in der IDE offen |
+| F03  | Grüne, gelbe und rote Zellen: 1–29 grün, 30–69 gelb, 70–100 rot. | `farbeFuerZahl()` + `zahlenTabelleDrawCell` | umgesetzt, Test in der IDE offen |
+| F04  | Button zum Erzeugen neuer Zahlen. | `neueZahlenButton` „Neue Zahlen“ | umgesetzt, Test in der IDE offen |
+| F05  | Button zum Leeren des StringGrid. | `leerenButton` „Tabelle leeren“ | umgesetzt, Test in der IDE offen |
+| F06  | Anzeige einer Zahl durch Mausklick. | `gewaehlteZahlLabel` unter der Tabelle, Ereignis `OnSelectCell` | umgesetzt, Test in der IDE offen |
+| F07  | Ermittlung der größten Zahl. | `auswerten().groesste`, `groessteZahlLabel` | umgesetzt, Test in der IDE offen |
+| F08  | Ermittlung der kleinsten Zahl. | `auswerten().kleinste`, `kleinsteZahlLabel` | umgesetzt, Test in der IDE offen |
 
 ### 3.2 Zusatzaufgaben
 
 | Nr.  | Anforderung (Aufgabe) | Umsetzung | Status |
 |------|-----------------------|-----------|--------|
-| Z01  | Berechnung des Durchschnitts. | `auswerten().durchschnitt`, `lblDurchschnitt` (2 Nachkommastellen) | umgesetzt, Test in der IDE offen |
-| Z02  | Zählen aller roten Zellen. | `auswerten().anzahlRot`, `lblRot` | umgesetzt, Test in der IDE offen |
-| Z03  | Zählen aller grünen Zellen. | `auswerten().anzahlGruen`, `lblGruen` | umgesetzt, Test in der IDE offen |
-| Z04  | Anzeige der Anzahl aller geraden Zahlen. | `auswerten().anzahlGerade`, `lblGerade` | umgesetzt, Test in der IDE offen |
+| Z01  | Berechnung des Durchschnitts. | `auswerten().durchschnitt`, `durchschnittLabel` (2 Nachkommastellen) | umgesetzt, Test in der IDE offen |
+| Z02  | Zählen aller roten Zellen. | `auswerten().anzahlRot`, `roteZellenLabel` | umgesetzt, Test in der IDE offen |
+| Z03  | Zählen aller grünen Zellen. | `auswerten().anzahlGruen`, `grueneZellenLabel` | umgesetzt, Test in der IDE offen |
+| Z04  | Anzeige der Anzahl aller geraden Zahlen. | `auswerten().anzahlGerade`, `geradeZahlenLabel` | umgesetzt, Test in der IDE offen |
 | Z05  | Eine zufällige Zelle soll blau markiert werden. | bei jedem „Neue Zahlen“ neu ausgewählt | umgesetzt, Test in der IDE offen |
 
 ### 3.3 Festlegungen des Teams
@@ -58,7 +58,7 @@ Die Aufgabe lässt einige Punkte offen. Bis zur Klärung mit der Lehrkraft gilt:
 |------|-------------|
 | NF01 | Lauffähig unter Windows 10/11, 32-Bit-Anwendung. |
 | NF02 | Oberfläche und Meldungen auf Deutsch. |
-| NF03 | Sprechende Komponentennamen (`btnNeueZahlen` statt `Button1`). |
+| NF03 | Sprechende Komponentennamen (`neueZahlenButton` statt `Button1`). |
 | NF04 | Bedienfehler führen nicht zum Absturz (z. B. Klick in die leere Tabelle). |
 | NF05 | Quelltext ist auf Deutsch kommentiert. |
 

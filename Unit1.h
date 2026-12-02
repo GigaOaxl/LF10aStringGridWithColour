@@ -1,5 +1,5 @@
 ﻿//---------------------------------------------------------------------------
-// Unit1.h - Deklaration des Hauptformulars TfrmHaupt
+// Unit1.h - Deklaration des Hauptformulars THauptFormular
 //---------------------------------------------------------------------------
 
 #ifndef Unit1H
@@ -13,27 +13,27 @@
 #include <Vcl.Buttons.hpp>
 #include "Auswertung.h"
 //---------------------------------------------------------------------------
-class TfrmHaupt : public TForm
+class THauptFormular : public TForm
 {
 __published:	// Von der IDE verwaltete Komponenten
-	TStringGrid *sgrTabelle;	// Kopfzeile/-spalte mit 1..10 und 10 x 10 Zellen
-	TButton *btnNeueZahlen;		// Erzeugt neue Zufallszahlen
-	TButton *btnLeeren;		// Leert die Tabelle
-	TLabel *lblAuswahl;		// Zahl der angeklickten Zelle
-	TLabel *lblLegende;		// Erklärung der Farben
-	TLabel *lblAuswertung;		// Überschrift "Auswertung"
-	TLabel *lblGroesste;		// Größte Zahl
-	TLabel *lblKleinste;		// Kleinste Zahl
-	TLabel *lblDurchschnitt;	// Durchschnitt aller Zahlen
-	TLabel *lblRot;			// Anzahl roter Zellen
-	TLabel *lblGruen;		// Anzahl grüner Zellen
-	TLabel *lblGerade;		// Anzahl gerader Zahlen
-	TBitBtn *btnSchliessen;		// Schließt das Programm (Kind = bkClose)
-	void __fastcall btnNeueZahlenClick(TObject *Sender);
-	void __fastcall btnLeerenClick(TObject *Sender);
-	void __fastcall sgrTabelleSelectCell(TObject *Sender, System::LongInt ACol,
+	TStringGrid *zahlenTabelle;	// Kopfzeile/-spalte mit 1..10 und 10 x 10 Zellen
+	TButton *neueZahlenButton;	// Erzeugt neue Zufallszahlen
+	TButton *leerenButton;		// Leert die Tabelle
+	TLabel *gewaehlteZahlLabel;	// Zahl der angeklickten Zelle
+	TLabel *legendeLabel;		// Erklärung der Farben
+	TLabel *auswertungLabel;	// Überschrift "Auswertung"
+	TLabel *groessteZahlLabel;	// Größte Zahl
+	TLabel *kleinsteZahlLabel;	// Kleinste Zahl
+	TLabel *durchschnittLabel;	// Durchschnitt aller Zahlen
+	TLabel *roteZellenLabel;	// Anzahl roter Zellen
+	TLabel *grueneZellenLabel;	// Anzahl grüner Zellen
+	TLabel *geradeZahlenLabel;	// Anzahl gerader Zahlen
+	TBitBtn *schliessenButton;	// Schließt das Programm (Kind = bkClose)
+	void __fastcall neueZahlenButtonClick(TObject *Sender);
+	void __fastcall leerenButtonClick(TObject *Sender);
+	void __fastcall zahlenTabelleSelectCell(TObject *Sender, System::LongInt ACol,
 		System::LongInt ARow, bool &CanSelect);
-	void __fastcall sgrTabelleDrawCell(TObject *Sender, System::LongInt ACol,
+	void __fastcall zahlenTabelleDrawCell(TObject *Sender, System::LongInt ACol,
 		System::LongInt ARow, const TRect &Rect, TGridDrawState State);
 private:	// Benutzer-Deklarationen
 	TZahlenraster raster;	// Zahlen und blaue Zelle
@@ -42,9 +42,9 @@ private:	// Benutzer-Deklarationen
 	void auswertungAnzeigen();
 	void auswahlAnzeigen(int spalte, int zeile);
 public:		// Benutzer-Deklarationen
-	__fastcall TfrmHaupt(TComponent* Owner);
+	__fastcall THauptFormular(TComponent* Owner);
 };
 //---------------------------------------------------------------------------
-extern PACKAGE TfrmHaupt *frmHaupt;
+extern PACKAGE THauptFormular *hauptFormular;
 //---------------------------------------------------------------------------
 #endif

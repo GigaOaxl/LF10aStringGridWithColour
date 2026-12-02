@@ -37,26 +37,18 @@ Bitte aktuell halten, wenn sich am Projekt etwas Grundlegendes ändert.
 
 ## Code-Stil (VCL)
 
-- Klassen und Handler im VCL-Stil:
-  `void __fastcall TfrmHaupt::btnBerechnenClick(TObject *Sender)`
+- Klassen und Handler:
+  `void __fastcall THauptFormular::neueZahlenButtonClick(TObject *Sender)`
 - Strings: `String` / `UnicodeString`; Zugriff über `->Caption`, `->Text` usw.
-- Komponentennamen: **deutsche, sprechende Namen mit englischem Typ-Präfix**, nie `Button1`:
+- Komponentennamen: **ausgeschrieben und selbsterklärend, ohne Typ-Kürzel** wie `btn` oder `lbl`,
+  der Typ steht als Wort am Ende, nie `Button1`:
 
-  | Typ        | Präfix | Beispiel         |
-  |------------|--------|------------------|
-  | TForm      | `frm`  | `frmHaupt`       |
-  | TButton    | `btn`  | `btnBerechnen`   |
-  | TEdit      | `edt`  | `edtEingabe`     |
-  | TLabel     | `lbl`  | `lblErgebnis`    |
-  | TMemo      | `mem`  | `memAusgabe`     |
-  | TCheckBox  | `chk`  | `chkAktiv`       |
-  | TComboBox  | `cmb`  | `cmbAuswahl`     |
-  | TListBox   | `lst`  | `lstEintraege`   |
-  | TPanel     | `pnl`  | `pnlOben`        |
-  | TMainMenu  | `mnu`  | `mnuHaupt`       |
-  | TStringGrid| `sgr`  | `sgrTabelle`     |
-  | TImage     | `img`  | `imgBild`        |
-  | TBitBtn    | `btn`  | `btnSchliessen`  |
+  | Typ         | Beispiel            |
+  |-------------|---------------------|
+  | TForm       | `hauptFormular`     |
+  | TButton     | `leerenButton`      |
+  | TLabel      | `durchschnittLabel` |
+  | TStringGrid | `zahlenTabelle`     |
 
 - Variablen ebenfalls deutsch und sprechend (`anzahl`, `ergebnis`, `eingabeText`).
 - Logik, die kein Formular braucht, möglichst in eine eigene Unit auslagern

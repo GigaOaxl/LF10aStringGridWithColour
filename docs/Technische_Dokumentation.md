@@ -32,7 +32,7 @@ C++Builder.
 
 ## 3. Units und Klassen
 
-### 3.1 Hauptformular `TfrmHaupt` (`Unit1`)
+### 3.1 Hauptformular `THauptFormular` (`Unit1`)
 
 Abgeleitet von `TForm`. Die Komponenten (Abschnitt 4) sind `__published`-Member.
 
@@ -49,7 +49,7 @@ Abgeleitet von `TForm`. Die Komponenten (Abschnitt 4) sind `__published`-Member.
 | `tabelleLeeren()` | Leert Raster (`raster.leeren()`) und Tabelle, Labels auf „-“ |
 | `zahlenAnzeigen()` | Überträgt die Zahlen des Rasters in `Cells` |
 | `auswertungAnzeigen()` | Schreibt größte/kleinste Zahl, Durchschnitt und Zähler in die Labels (oder „-“) |
-| `auswahlAnzeigen(int spalte, int zeile)` | Schreibt die Zahl der gewählten Zelle in `lblAuswahl` |
+| `auswahlAnzeigen(int spalte, int zeile)` | Schreibt die Zahl der gewählten Zelle in `gewaehlteZahlLabel` |
 
 Der Konstruktor setzt `ColCount`/`RowCount` auf `tabellenGroesse + 1`, beschriftet Kopfzeile
 und Kopfspalte mit 1–10, ruft `Randomize()` auf und leert die Tabelle.
@@ -80,7 +80,7 @@ Linux mit `g++` und einem kleinen Testprogramm (geprüft am 02.12.2026: Farbgren
 ### 3.3 Färben der Zellen (`OnDrawCell`)
 
 `DefaultDrawing` bleibt `true`: Das StringGrid zeichnet jede Zelle zuerst selbst und ruft dann
-`sgrTabelleDrawCell` auf. Für Zellen mit Zahl (nicht Kopfzeile/-spalte, Tabelle gefüllt) wird
+`zahlenTabelleDrawCell` auf. Für Zellen mit Zahl (nicht Kopfzeile/-spalte, Tabelle gefüllt) wird
 dort darübergemalt:
 
 1. Farbe bestimmen: blaue Zelle → `clBlue`, sonst nach `farbeFuerZahl()` `clLime` / `clYellow` /
@@ -90,39 +90,39 @@ dort darübergemalt:
 4. Ist die Zelle gewählt (`State.Contains(gdSelected)`), zeichnet `FrameRect` einen schwarzen
    Rahmen.
 
-Nach „Neue Zahlen“ und „Tabelle leeren“ ruft das Programm `sgrTabelle->Invalidate()` auf,
+Nach „Neue Zahlen“ und „Tabelle leeren“ ruft das Programm `zahlenTabelle->Invalidate()` auf,
 damit alle Zellen neu gezeichnet werden.
 
 ## 4. Komponenten
 
-Namenskonvention: englisches Typ-Präfix + deutscher Name.
+Namenskonvention: ausgeschriebener deutscher Name, der Typ steht am Ende (`...Button`, `...Label`).
 
 | Name | Typ | Wichtige Eigenschaften | Zweck |
 |------|-----|------------------------|-------|
-| `frmHaupt` | `TForm` | `Caption = "Farbiges Zahlenraster"`, `Position = poScreenCenter` | Hauptfenster |
-| `sgrTabelle` | `TStringGrid` | `ColCount = 11`, `RowCount = 11`, `FixedCols = 1`, `FixedRows = 1`, `DefaultColWidth = 40`, `DefaultRowHeight = 30`, `ScrollBars = ssNone` | Tabelle 10 × 10 |
-| `btnNeueZahlen` | `TButton` | `Caption = "Neue Zahlen"` | Zufallszahlen erzeugen |
-| `btnLeeren` | `TButton` | `Caption = "Tabelle leeren"` | Tabelle leeren |
-| `lblAuswahl` | `TLabel` | `Caption = "Gewählte Zahl: -"` | Zahl der gewählten Zelle |
-| `lblLegende` | `TLabel` | Text mit den Farbbereichen | Legende |
-| `lblAuswertung` | `TLabel` | `Caption = "Auswertung"`, fett | Überschrift |
-| `lblGroesste` | `TLabel` | `Caption = "Größte Zahl: -"` | größte Zahl |
-| `lblKleinste` | `TLabel` | `Caption = "Kleinste Zahl: -"` | kleinste Zahl |
-| `lblDurchschnitt` | `TLabel` | `Caption = "Durchschnitt: -"` | Durchschnitt |
-| `lblRot` | `TLabel` | `Caption = "Rote Zellen: -"` | Anzahl rot |
-| `lblGruen` | `TLabel` | `Caption = "Grüne Zellen: -"` | Anzahl grün |
-| `lblGerade` | `TLabel` | `Caption = "Gerade Zahlen: -"` | Anzahl gerade |
-| `btnSchliessen` | `TBitBtn` | `Kind = bkClose`, `Caption = "&Schließen"` | Programm beenden |
+| `hauptFormular` | `TForm` | `Caption = "Farbiges Zahlenraster"`, `Position = poScreenCenter` | Hauptfenster |
+| `zahlenTabelle` | `TStringGrid` | `ColCount = 11`, `RowCount = 11`, `FixedCols = 1`, `FixedRows = 1`, `DefaultColWidth = 40`, `DefaultRowHeight = 30`, `ScrollBars = ssNone` | Tabelle 10 × 10 |
+| `neueZahlenButton` | `TButton` | `Caption = "Neue Zahlen"` | Zufallszahlen erzeugen |
+| `leerenButton` | `TButton` | `Caption = "Tabelle leeren"` | Tabelle leeren |
+| `gewaehlteZahlLabel` | `TLabel` | `Caption = "Gewählte Zahl: -"` | Zahl der gewählten Zelle |
+| `legendeLabel` | `TLabel` | Text mit den Farbbereichen | Legende |
+| `auswertungLabel` | `TLabel` | `Caption = "Auswertung"`, fett | Überschrift |
+| `groessteZahlLabel` | `TLabel` | `Caption = "Größte Zahl: -"` | größte Zahl |
+| `kleinsteZahlLabel` | `TLabel` | `Caption = "Kleinste Zahl: -"` | kleinste Zahl |
+| `durchschnittLabel` | `TLabel` | `Caption = "Durchschnitt: -"` | Durchschnitt |
+| `roteZellenLabel` | `TLabel` | `Caption = "Rote Zellen: -"` | Anzahl rot |
+| `grueneZellenLabel` | `TLabel` | `Caption = "Grüne Zellen: -"` | Anzahl grün |
+| `geradeZahlenLabel` | `TLabel` | `Caption = "Gerade Zahlen: -"` | Anzahl gerade |
+| `schliessenButton` | `TBitBtn` | `Kind = bkClose`, `Caption = "&Schließen"` | Programm beenden |
 
 ## 5. Ereignisse
 
 | Komponente | Ereignis | Handler | Ablauf |
 |------------|----------|---------|--------|
-| `btnNeueZahlen` | `OnClick` | `btnNeueZahlenClick` | `raster.fuellen()` (100 Zufallszahlen und blaue Zelle), `zahlenAnzeigen()`, `Invalidate()`, `auswertungAnzeigen()` |
-| `btnLeeren` | `OnClick` | `btnLeerenClick` | `tabelleLeeren()` |
-| `sgrTabelle` | `OnSelectCell` | `sgrTabelleSelectCell` | `auswahlAnzeigen(ACol, ARow)` |
-| `sgrTabelle` | `OnDrawCell` | `sgrTabelleDrawCell` | Zelle färben, siehe 3.3 |
-| `btnSchliessen` | – | – | `Kind = bkClose` schließt das Formular von selbst, kein Handler nötig |
+| `neueZahlenButton` | `OnClick` | `neueZahlenButtonClick` | `raster.fuellen()` (100 Zufallszahlen und blaue Zelle), `zahlenAnzeigen()`, `Invalidate()`, `auswertungAnzeigen()` |
+| `leerenButton` | `OnClick` | `leerenButtonClick` | `tabelleLeeren()` |
+| `zahlenTabelle` | `OnSelectCell` | `zahlenTabelleSelectCell` | `auswahlAnzeigen(ACol, ARow)` |
+| `zahlenTabelle` | `OnDrawCell` | `zahlenTabelleDrawCell` | Zelle färben, siehe 3.3 |
+| `schliessenButton` | – | – | `Kind = bkClose` schließt das Formular von selbst, kein Handler nötig |
 
 ## 6. Fehlerbehandlung
 
