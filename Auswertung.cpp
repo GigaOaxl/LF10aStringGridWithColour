@@ -28,11 +28,11 @@ TZahlenFarbe TZahlenraster::farbeFuerZahl(int zahl)
 //---------------------------------------------------------------------------
 TZahlenraster::TZahlenraster()
 {
-	leere();
+	leeren();
 }
 //---------------------------------------------------------------------------
 // Füllt alle Zellen mit Zufallszahlen von 1 bis 100 und wählt eine blaue Zelle
-void TZahlenraster::fuelle(TZufall zufall)
+void TZahlenraster::fuellen(TZufallsFunktion zufall)
 {
 	for (int zeile = 0; zeile < tabellenGroesse; zeile++)
 	{
@@ -48,7 +48,7 @@ void TZahlenraster::fuelle(TZufall zufall)
 }
 //---------------------------------------------------------------------------
 // Setzt alle Zahlen zurück, danach gibt es auch keine blaue Zelle mehr
-void TZahlenraster::leere()
+void TZahlenraster::leeren()
 {
 	for (int zeile = 0; zeile < tabellenGroesse; zeile++)
 	{
@@ -67,7 +67,7 @@ bool TZahlenraster::istGefuellt() const
 	return gefuellt;
 }
 //---------------------------------------------------------------------------
-int TZahlenraster::zahl(int spalte, int zeile) const
+int TZahlenraster::zahlAn(int spalte, int zeile) const
 {
 	return zahlen[zeile][spalte];
 }
@@ -78,7 +78,7 @@ bool TZahlenraster::istBlau(int spalte, int zeile) const
 }
 //---------------------------------------------------------------------------
 // Fasst alle Ergebnisse in einem DTO zusammen
-TAuswertungDto TZahlenraster::werteAus() const
+TAuswertungDto TZahlenraster::auswerten() const
 {
 	TAuswertungDto werte;
 	werte.groesste = groessteZahl();

@@ -37,10 +37,10 @@ __published:	// Von der IDE verwaltete Komponenten
 		System::LongInt ARow, const TRect &Rect, TGridDrawState State);
 private:	// Benutzer-Deklarationen
 	TZahlenraster raster;	// Zahlen und blaue Zelle
-	void leereTabelle();
-	void zeigeZahlen();
-	void zeigeAuswertung();
-	void zeigeAuswahl(int spalte, int zeile);
+	void tabelleLeeren();
+	void zahlenAnzeigen();
+	void auswertungAnzeigen();
+	void auswahlAnzeigen(int spalte, int zeile);
 public:		// Benutzer-Deklarationen
 	__fastcall TfrmHaupt(TComponent* Owner);
 };

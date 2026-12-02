@@ -14,7 +14,7 @@
 TfrmHaupt *frmHaupt;
 //---------------------------------------------------------------------------
 // Reicht den Zufallsgenerator der VCL an das Zahlenraster weiter
-static int vclZufall(int bereich)
+static int zufallsZahl(int bereich)
 {
 	return Random(bereich);
 }
@@ -34,22 +34,22 @@ __fastcall TfrmHaupt::TfrmHaupt(TComponent* Owner)
 	}
 
 	Randomize();	// Zufallsgenerator mit der Uhrzeit starten, sonst immer dieselben Zahlen
-	leereTabelle();
+	tabelleLeeren();
 }
 //---------------------------------------------------------------------------
 // Leert alle Zellen und setzt die Anzeigen zurück
-void TfrmHaupt::leereTabelle()
+void TfrmHaupt::tabelleLeeren()
 {
-	raster.leere();
-	zeigeZahlen();
+	raster.leeren();
+	zahlenAnzeigen();
 	sgrTabelle->Invalidate();	// Tabelle neu zeichnen (Farben entfernen)
 
 	lblAuswahl->Caption = L"Gewählte Zahl: -";
-	zeigeAuswertung();
+	auswertungAnzeigen();
 }
 //---------------------------------------------------------------------------
 // Überträgt die Zahlen in das StringGrid (Index 0 ist dort die Kopfzeile/-spalte)
-void TfrmHaupt::zeigeZahlen()
+void TfrmHaupt::zahlenAnzeigen()
 {
 	for (int zeile = 0; zeile < tabellenGroesse; zeile++)
 	{
@@ -58,7 +58,7 @@ void TfrmHaupt::zeigeZahlen()
 			String text = "";
 			if (raster.istGefuellt())
 			{
-				text = IntToStr(raster.zahl(spalte, zeile));
+				text = IntToStr(raster.zahlAn(spalte, zeile));
 			}
 			sgrTabelle->Cells[spalte + 1][zeile + 1] = text;
 		}
@@ -66,7 +66,7 @@ void TfrmHaupt::zeigeZahlen()
 }
 //---------------------------------------------------------------------------
 // Schreibt Größte, Kleinste, Durchschnitt und die Zähler in die Labels
-void TfrmHaupt::zeigeAuswertung()
+void TfrmHaupt::auswertungAnzeigen()
 {
 	if (!raster.istGefuellt())
 	{
@@ -78,7 +78,7 @@ void TfrmHaupt::zeigeAuswertung()
 		lblGerade->Caption = L"Gerade Zahlen: -";
 		return;
 	}
-	TAuswertungDto werte = raster.werteAus();
+	TAuswertungDto werte = raster.auswerten();
 	lblGroesste->Caption = L"Größte Zahl: " + IntToStr(werte.groesste);
 	lblKleinste->Caption = L"Kleinste Zahl: " + IntToStr(werte.kleinste);
 	lblDurchschnitt->Caption = L"Durchschnitt: " + FormatFloat(L"0.00", werte.durchschnitt);
@@ -88,39 +88,39 @@ void TfrmHaupt::zeigeAuswertung()
 }
 //---------------------------------------------------------------------------
 // Zeigt die Zahl der gewählten Zelle unter der Tabelle an
-void TfrmHaupt::zeigeAuswahl(int spalte, int zeile)
+void TfrmHaupt::auswahlAnzeigen(int spalte, int zeile)
 {
 	if (!raster.istGefuellt())
 	{
 		lblAuswahl->Caption = L"Gewählte Zahl: - (zuerst neue Zahlen erzeugen)";
 		return;
 	}
-	lblAuswahl->Caption = L"Gewählte Zahl: " + IntToStr(raster.zahl(spalte - 1, zeile - 1))
+	lblAuswahl->Caption = L"Gewählte Zahl: " + IntToStr(raster.zahlAn(spalte - 1, zeile - 1))
 		+ L"  (Spalte " + IntToStr(spalte) + L", Zeile " + IntToStr(zeile) + L")";
 }
 //---------------------------------------------------------------------------
 // Füllt alle Zellen mit Zufallszahlen von 1 bis 100 und wählt eine blaue Zelle
 void __fastcall TfrmHaupt::btnNeueZahlenClick(TObject *Sender)
 {
-	raster.fuelle(vclZufall);
-	zeigeZahlen();
+	raster.fuellen(zufallsZahl);
+	zahlenAnzeigen();
 	sgrTabelle->Invalidate();
 
 	lblAuswahl->Caption = L"Gewählte Zahl: - (Zelle anklicken)";
-	zeigeAuswertung();
+	auswertungAnzeigen();
 }
 //---------------------------------------------------------------------------
 // Leert die Tabelle
 void __fastcall TfrmHaupt::btnLeerenClick(TObject *Sender)
 {
-	leereTabelle();
+	tabelleLeeren();
 }
 //---------------------------------------------------------------------------
 // Wird aufgerufen, wenn eine Zelle angeklickt oder mit den Pfeiltasten gewählt wird
 void __fastcall TfrmHaupt::sgrTabelleSelectCell(TObject *Sender, System::LongInt ACol,
 	System::LongInt ARow, bool &CanSelect)
 {
-	zeigeAuswahl(ACol, ARow);
+	auswahlAnzeigen(ACol, ARow);
 }
 //---------------------------------------------------------------------------
 // Zeichnet jede Zelle mit Zahl in ihrer Farbe (die feste Kopfzeile/-spalte zeichnet
@@ -142,7 +142,7 @@ void __fastcall TfrmHaupt::sgrTabelleDrawCell(TObject *Sender, System::LongInt A
 	}
 	else
 	{
-		switch (TZahlenraster::farbeFuerZahl(raster.zahl(ACol - 1, ARow - 1)))
+		switch (TZahlenraster::farbeFuerZahl(raster.zahlAn(ACol - 1, ARow - 1)))
 		{
 			case TZahlenFarbe::Gruen: hintergrund = clLime;   break;
 			case TZahlenFarbe::Gelb:  hintergrund = clYellow; break;

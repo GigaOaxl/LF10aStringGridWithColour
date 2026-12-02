@@ -46,10 +46,10 @@ Abgeleitet von `TForm`. Die Komponenten (Abschnitt 4) sind `__published`-Member.
 
 | Methode | Zweck |
 |---------|-------|
-| `leereTabelle()` | Leert Raster (`raster.leere()`) und Tabelle, Labels auf „-“ |
-| `zeigeZahlen()` | Überträgt die Zahlen des Rasters in `Cells` |
-| `zeigeAuswertung()` | Schreibt größte/kleinste Zahl, Durchschnitt und Zähler in die Labels (oder „-“) |
-| `zeigeAuswahl(int spalte, int zeile)` | Schreibt die Zahl der gewählten Zelle in `lblAuswahl` |
+| `tabelleLeeren()` | Leert Raster (`raster.leeren()`) und Tabelle, Labels auf „-“ |
+| `zahlenAnzeigen()` | Überträgt die Zahlen des Rasters in `Cells` |
+| `auswertungAnzeigen()` | Schreibt größte/kleinste Zahl, Durchschnitt und Zähler in die Labels (oder „-“) |
+| `auswahlAnzeigen(int spalte, int zeile)` | Schreibt die Zahl der gewählten Zelle in `lblAuswahl` |
 
 Der Konstruktor setzt `ColCount`/`RowCount` auf `tabellenGroesse + 1`, beschriftet Kopfzeile
 und Kopfspalte mit 1–10, ruft `Randomize()` auf und leert die Tabelle.
@@ -62,11 +62,11 @@ und Kopfspalte mit 1–10, ruft `Randomize()` auf und leert die Tabelle.
 | `kleinsteZufallszahl = 1`, `groessteZufallszahl = 100` | Bereich der Zufallszahlen |
 | `enum class TZahlenFarbe` | `Keine`, `Gruen`, `Gelb`, `Rot` |
 | `class TZahlenraster` | hält Zahlen und blaue Zelle privat, Spalte/Zeile ab 0 (im Grid ab 1) |
-| `fuelle(zufall)`, `leere()` | Raster mit Zufallszahlen füllen bzw. zurücksetzen |
-| `istGefuellt()`, `zahl(spalte, zeile)`, `istBlau(spalte, zeile)` | Zustand abfragen |
+| `fuellen(zufall)`, `leeren()` | Raster mit Zufallszahlen füllen bzw. zurücksetzen |
+| `istGefuellt()`, `zahlAn(spalte, zeile)`, `istBlau(spalte, zeile)` | Zustand abfragen |
 | `static farbeFuerZahl(zahl)` | 1–29 → grün, 30–69 → gelb, 70–100 → rot, sonst keine |
 | `struct TAuswertungDto` | größte, kleinste, Durchschnitt, Anzahl rot, grün, gerade |
-| `werteAus()` | füllt das DTO mit den folgenden privaten Methoden |
+| `auswerten()` | füllt das DTO mit den folgenden privaten Methoden |
 | `groessteZahl()` | Start mit `zahlen[0][0]`, jede größere Zahl übernehmen |
 | `kleinsteZahl()` | wie oben mit `<` |
 | `durchschnitt()` | Summe / 100 (Umwandlung nach `double` vor der Division) |
@@ -118,9 +118,9 @@ Namenskonvention: englisches Typ-Präfix + deutscher Name.
 
 | Komponente | Ereignis | Handler | Ablauf |
 |------------|----------|---------|--------|
-| `btnNeueZahlen` | `OnClick` | `btnNeueZahlenClick` | `raster.fuelle()` (100 Zufallszahlen und blaue Zelle), `zeigeZahlen()`, `Invalidate()`, `zeigeAuswertung()` |
-| `btnLeeren` | `OnClick` | `btnLeerenClick` | `leereTabelle()` |
-| `sgrTabelle` | `OnSelectCell` | `sgrTabelleSelectCell` | `zeigeAuswahl(ACol, ARow)` |
+| `btnNeueZahlen` | `OnClick` | `btnNeueZahlenClick` | `raster.fuellen()` (100 Zufallszahlen und blaue Zelle), `zahlenAnzeigen()`, `Invalidate()`, `auswertungAnzeigen()` |
+| `btnLeeren` | `OnClick` | `btnLeerenClick` | `tabelleLeeren()` |
+| `sgrTabelle` | `OnSelectCell` | `sgrTabelleSelectCell` | `auswahlAnzeigen(ACol, ARow)` |
 | `sgrTabelle` | `OnDrawCell` | `sgrTabelleDrawCell` | Zelle färben, siehe 3.3 |
 | `btnSchliessen` | – | – | `Kind = bkClose` schließt das Formular von selbst, kein Handler nötig |
 

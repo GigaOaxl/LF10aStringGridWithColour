@@ -35,7 +35,7 @@ struct TAuswertungDto
 };
 
 // Zufallsfunktion, die eine Zahl von 0 bis bereich-1 liefert (im Formular: Random)
-typedef int (*TZufall)(int bereich);
+typedef int (*TZufallsFunktion)(int bereich);
 
 // Verwaltet die Zahlen und die blaue Zelle. Spalte und Zeile beginnen bei 0.
 class TZahlenraster
@@ -46,13 +46,13 @@ public:
 	// Ordnet einer Zahl ihre Farbe zu (Zahlen außerhalb von 1..100 -> Keine)
 	static TZahlenFarbe farbeFuerZahl(int zahl);
 
-	void fuelle(TZufall zufall);
-	void leere();
+	void fuellen(TZufallsFunktion zufall);
+	void leeren();
 	bool istGefuellt() const;
-	int zahl(int spalte, int zeile) const;
+	int zahlAn(int spalte, int zeile) const;
 	bool istBlau(int spalte, int zeile) const;
 
-	TAuswertungDto werteAus() const;	// nur sinnvoll bei gefülltem Raster
+	TAuswertungDto auswerten() const;	// nur sinnvoll bei gefülltem Raster
 
 private:
 	int groessteZahl() const;
