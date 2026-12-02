@@ -1,5 +1,5 @@
 ﻿//---------------------------------------------------------------------------
-// Auswertung.h - Farben und Auswertung der Zufallszahlen (ohne Formular)
+// Auswertung.h - Zahlenraster mit Farben und Auswertung (ohne Formular)
 //---------------------------------------------------------------------------
 
 #ifndef AuswertungH
@@ -23,15 +23,36 @@ enum class TZahlenFarbe
 	Rot			// 70 bis 100
 };
 
-// Ordnet einer Zahl ihre Farbe zu (Zahlen außerhalb von 1..100 -> Keine)
-TZahlenFarbe farbeFuerZahl(int zahl);
+// Zufallsfunktion, die eine Zahl von 0 bis bereich-1 liefert (im Formular: Random)
+typedef int (*TZufall)(int bereich);
 
-// Die folgenden Funktionen werten alle tabellenGroesse x tabellenGroesse Zahlen aus.
-// zahlen[zeile][spalte], beide ab 0. Die Tabelle muss vollständig gefüllt sein.
-int groessteZahl(const int zahlen[tabellenGroesse][tabellenGroesse]);
-int kleinsteZahl(const int zahlen[tabellenGroesse][tabellenGroesse]);
-double durchschnitt(const int zahlen[tabellenGroesse][tabellenGroesse]);
-int anzahlMitFarbe(const int zahlen[tabellenGroesse][tabellenGroesse], TZahlenFarbe farbe);
-int anzahlGerade(const int zahlen[tabellenGroesse][tabellenGroesse]);
+// Verwaltet die Zahlen und die blaue Zelle. Spalte und Zeile beginnen bei 0.
+class TZahlenraster
+{
+public:
+	TZahlenraster();
+
+	// Ordnet einer Zahl ihre Farbe zu (Zahlen außerhalb von 1..100 -> Keine)
+	static TZahlenFarbe farbeFuerZahl(int zahl);
+
+	void fuelle(TZufall zufall);
+	void leere();
+	bool istGefuellt() const;
+	int zahl(int spalte, int zeile) const;
+	bool istBlau(int spalte, int zeile) const;
+
+	// Auswertung, nur sinnvoll bei gefülltem Raster
+	int groessteZahl() const;
+	int kleinsteZahl() const;
+	double durchschnitt() const;
+	int anzahlMitFarbe(TZahlenFarbe farbe) const;
+	int anzahlGerade() const;
+
+private:
+	int zahlen[tabellenGroesse][tabellenGroesse];	// zahlen[zeile][spalte]
+	bool gefuellt;
+	int blaueSpalte;
+	int blaueZeile;
+};
 //---------------------------------------------------------------------------
 #endif

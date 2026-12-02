@@ -13,6 +13,12 @@
 #pragma resource "*.dfm"
 TfrmHaupt *frmHaupt;
 //---------------------------------------------------------------------------
+// Reicht den Zufallsgenerator der VCL an das Zahlenraster weiter
+static int vclZufall(int bereich)
+{
+	return Random(bereich);
+}
+//---------------------------------------------------------------------------
 __fastcall TfrmHaupt::TfrmHaupt(TComponent* Owner)
 	: TForm(Owner)
 {
@@ -34,27 +40,35 @@ __fastcall TfrmHaupt::TfrmHaupt(TComponent* Owner)
 // Leert alle Zellen und setzt die Anzeigen zurück
 void TfrmHaupt::leereTabelle()
 {
-	for (int zeile = 1; zeile <= tabellenGroesse; zeile++)
-	{
-		for (int spalte = 1; spalte <= tabellenGroesse; spalte++)
-		{
-			sgrTabelle->Cells[spalte][zeile] = "";
-			zahlen[zeile - 1][spalte - 1] = 0;
-		}
-	}
-	istGefuellt = false;
-	blaueSpalte = 0;	// 0 = keine blaue Zelle
-	blaueZeile = 0;
+	raster.leere();
+	zeigeZahlen();
 	sgrTabelle->Invalidate();	// Tabelle neu zeichnen (Farben entfernen)
 
 	lblAuswahl->Caption = L"Gewählte Zahl: -";
 	zeigeAuswertung();
 }
 //---------------------------------------------------------------------------
+// Überträgt die Zahlen in das StringGrid (Index 0 ist dort die Kopfzeile/-spalte)
+void TfrmHaupt::zeigeZahlen()
+{
+	for (int zeile = 0; zeile < tabellenGroesse; zeile++)
+	{
+		for (int spalte = 0; spalte < tabellenGroesse; spalte++)
+		{
+			String text = "";
+			if (raster.istGefuellt())
+			{
+				text = IntToStr(raster.zahl(spalte, zeile));
+			}
+			sgrTabelle->Cells[spalte + 1][zeile + 1] = text;
+		}
+	}
+}
+//---------------------------------------------------------------------------
 // Schreibt Größte, Kleinste, Durchschnitt und die Zähler in die Labels
 void TfrmHaupt::zeigeAuswertung()
 {
-	if (!istGefuellt)
+	if (!raster.istGefuellt())
 	{
 		lblGroesste->Caption = L"Größte Zahl: -";
 		lblKleinste->Caption = L"Kleinste Zahl: -";
@@ -64,44 +78,31 @@ void TfrmHaupt::zeigeAuswertung()
 		lblGerade->Caption = L"Gerade Zahlen: -";
 		return;
 	}
-	lblGroesste->Caption = L"Größte Zahl: " + IntToStr(groessteZahl(zahlen));
-	lblKleinste->Caption = L"Kleinste Zahl: " + IntToStr(kleinsteZahl(zahlen));
-	lblDurchschnitt->Caption = L"Durchschnitt: " + FormatFloat(L"0.00", durchschnitt(zahlen));
-	lblRot->Caption = L"Rote Zellen: " + IntToStr(anzahlMitFarbe(zahlen, TZahlenFarbe::Rot));
-	lblGruen->Caption = L"Grüne Zellen: " + IntToStr(anzahlMitFarbe(zahlen, TZahlenFarbe::Gruen));
-	lblGerade->Caption = L"Gerade Zahlen: " + IntToStr(anzahlGerade(zahlen));
+	lblGroesste->Caption = L"Größte Zahl: " + IntToStr(raster.groessteZahl());
+	lblKleinste->Caption = L"Kleinste Zahl: " + IntToStr(raster.kleinsteZahl());
+	lblDurchschnitt->Caption = L"Durchschnitt: " + FormatFloat(L"0.00", raster.durchschnitt());
+	lblRot->Caption = L"Rote Zellen: " + IntToStr(raster.anzahlMitFarbe(TZahlenFarbe::Rot));
+	lblGruen->Caption = L"Grüne Zellen: " + IntToStr(raster.anzahlMitFarbe(TZahlenFarbe::Gruen));
+	lblGerade->Caption = L"Gerade Zahlen: " + IntToStr(raster.anzahlGerade());
 }
 //---------------------------------------------------------------------------
 // Zeigt die Zahl der gewählten Zelle unter der Tabelle an
 void TfrmHaupt::zeigeAuswahl(int spalte, int zeile)
 {
-	if (!istGefuellt)
+	if (!raster.istGefuellt())
 	{
 		lblAuswahl->Caption = L"Gewählte Zahl: - (zuerst neue Zahlen erzeugen)";
 		return;
 	}
-	lblAuswahl->Caption = L"Gewählte Zahl: " + IntToStr(zahlen[zeile - 1][spalte - 1])
+	lblAuswahl->Caption = L"Gewählte Zahl: " + IntToStr(raster.zahl(spalte - 1, zeile - 1))
 		+ L"  (Spalte " + IntToStr(spalte) + L", Zeile " + IntToStr(zeile) + L")";
 }
 //---------------------------------------------------------------------------
 // Füllt alle Zellen mit Zufallszahlen von 1 bis 100 und wählt eine blaue Zelle
 void __fastcall TfrmHaupt::btnNeueZahlenClick(TObject *Sender)
 {
-	for (int zeile = 1; zeile <= tabellenGroesse; zeile++)
-	{
-		for (int spalte = 1; spalte <= tabellenGroesse; spalte++)
-		{
-			// Random(100) liefert 0..99, +1 ergibt 1..100
-			int zahl = Random(groessteZufallszahl) + kleinsteZufallszahl;
-			zahlen[zeile - 1][spalte - 1] = zahl;
-			sgrTabelle->Cells[spalte][zeile] = IntToStr(zahl);
-		}
-	}
-	istGefuellt = true;
-
-	// Eine zufällige Zelle wird blau markiert (Random(10) + 1 = 1..10)
-	blaueSpalte = Random(tabellenGroesse) + 1;
-	blaueZeile = Random(tabellenGroesse) + 1;
+	raster.fuelle(vclZufall);
+	zeigeZahlen();
 	sgrTabelle->Invalidate();
 
 	lblAuswahl->Caption = L"Gewählte Zahl: - (Zelle anklicken)";
@@ -126,21 +127,21 @@ void __fastcall TfrmHaupt::sgrTabelleSelectCell(TObject *Sender, System::LongInt
 void __fastcall TfrmHaupt::sgrTabelleDrawCell(TObject *Sender, System::LongInt ACol,
 	System::LongInt ARow, const TRect &Rect, TGridDrawState State)
 {
-	if (ACol < 1 || ARow < 1 || !istGefuellt)
+	if (ACol < 1 || ARow < 1 || !raster.istGefuellt())
 	{
 		return;		// Kopfzeile/-spalte oder leere Tabelle: Standardzeichnung reicht
 	}
 
 	TColor hintergrund = clWhite;
 	TColor schrift = clBlack;
-	if (ACol == blaueSpalte && ARow == blaueZeile)
+	if (raster.istBlau(ACol - 1, ARow - 1))
 	{
 		hintergrund = clBlue;
 		schrift = clWhite;
 	}
 	else
 	{
-		switch (farbeFuerZahl(zahlen[ARow - 1][ACol - 1]))
+		switch (TZahlenraster::farbeFuerZahl(raster.zahl(ACol - 1, ARow - 1)))
 		{
 			case TZahlenFarbe::Gruen: hintergrund = clLime;   break;
 			case TZahlenFarbe::Gelb:  hintergrund = clYellow; break;

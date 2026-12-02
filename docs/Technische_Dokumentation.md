@@ -20,7 +20,7 @@ LF10aStringGridWithColour/
 ├── Unit1.h           Klassendeklaration des Hauptformulars
 ├── Unit1.dfm         Formularbeschreibung (Komponenten, Eigenschaften, Ereignisse)
 ├── Auswertung.cpp    Farben und Auswertung der Zahlen (ohne Formular)
-├── Auswertung.h      Konstanten, TZahlenFarbe und Funktionen der Auswertung
+├── Auswertung.h      Konstanten, TZahlenFarbe und Klasse TZahlenraster
 ├── docs/             Dokumentation
 └── README.md
 ```
@@ -40,15 +40,14 @@ Abgeleitet von `TForm`. Die Komponenten (Abschnitt 4) sind `__published`-Member.
 
 | Member | Zweck |
 |--------|-------|
-| `int zahlen[10][10]` | die Zufallszahlen, `zahlen[zeile][spalte]` ab 0 (im Grid ab 1, wegen Kopfzeile/-spalte) |
-| `bool istGefuellt` | `true`, sobald „Neue Zahlen“ geklickt wurde |
-| `int blaueSpalte`, `blaueZeile` | Position der blauen Zelle im Grid (1–10), `0` = keine |
+| `TZahlenraster raster` | Zahlen und blaue Zelle, siehe 3.2 |
 
 **Private Methoden**
 
 | Methode | Zweck |
 |---------|-------|
-| `leereTabelle()` | Leert alle Zellen, setzt `zahlen` auf 0, `istGefuellt = false`, keine blaue Zelle, Labels auf „-“ |
+| `leereTabelle()` | Leert Raster (`raster.leere()`) und Tabelle, Labels auf „-“ |
+| `zeigeZahlen()` | Überträgt die Zahlen des Rasters in `Cells` |
 | `zeigeAuswertung()` | Schreibt größte/kleinste Zahl, Durchschnitt und Zähler in die Labels (oder „-“) |
 | `zeigeAuswahl(int spalte, int zeile)` | Schreibt die Zahl der gewählten Zelle in `lblAuswahl` |
 
@@ -62,12 +61,15 @@ und Kopfspalte mit 1–10, ruft `Randomize()` auf und leert die Tabelle.
 | `const int tabellenGroesse = 10` | Anzahl der Spalten/Zeilen ohne Kopfzeile/-spalte |
 | `kleinsteZufallszahl = 1`, `groessteZufallszahl = 100` | Bereich der Zufallszahlen |
 | `enum class TZahlenFarbe` | `Keine`, `Gruen`, `Gelb`, `Rot` |
-| `TZahlenFarbe farbeFuerZahl(int zahl)` | 1–29 → grün, 30–69 → gelb, 70–100 → rot, sonst keine |
-| `int groessteZahl(zahlen)` | Start mit `zahlen[0][0]`, jede größere Zahl übernehmen |
-| `int kleinsteZahl(zahlen)` | wie oben mit `<` |
-| `double durchschnitt(zahlen)` | Summe / 100 (Umwandlung nach `double` vor der Division) |
-| `int anzahlMitFarbe(zahlen, farbe)` | zählt Zahlen mit `farbeFuerZahl(zahl) == farbe` |
-| `int anzahlGerade(zahlen)` | zählt Zahlen mit `zahl % 2 == 0` |
+| `class TZahlenraster` | hält Zahlen und blaue Zelle privat, Spalte/Zeile ab 0 (im Grid ab 1) |
+| `fuelle(zufall)`, `leere()` | Raster mit Zufallszahlen füllen bzw. zurücksetzen |
+| `istGefuellt()`, `zahl(spalte, zeile)`, `istBlau(spalte, zeile)` | Zustand abfragen |
+| `static farbeFuerZahl(zahl)` | 1–29 → grün, 30–69 → gelb, 70–100 → rot, sonst keine |
+| `groessteZahl()` | Start mit `zahlen[0][0]`, jede größere Zahl übernehmen |
+| `kleinsteZahl()` | wie oben mit `<` |
+| `durchschnitt()` | Summe / 100 (Umwandlung nach `double` vor der Division) |
+| `anzahlMitFarbe(farbe)` | zählt Zahlen mit `farbeFuerZahl(zahl) == farbe` |
+| `anzahlGerade()` | zählt Zahlen mit `zahl % 2 == 0` |
 
 Die Unit braucht keine VCL und lässt sich deshalb auch ohne C++Builder testen, z. B. unter
 Linux mit `g++` und einem kleinen Testprogramm (geprüft am 02.12.2026: Farbgrenzen 0/1/29/30/
@@ -114,7 +116,7 @@ Namenskonvention: englisches Typ-Präfix + deutscher Name.
 
 | Komponente | Ereignis | Handler | Ablauf |
 |------------|----------|---------|--------|
-| `btnNeueZahlen` | `OnClick` | `btnNeueZahlenClick` | 100 × `Random(100) + 1` in `zahlen` und `Cells`, blaue Zelle mit `Random(10) + 1` wählen, `Invalidate()`, `zeigeAuswertung()` |
+| `btnNeueZahlen` | `OnClick` | `btnNeueZahlenClick` | `raster.fuelle()` (100 Zufallszahlen und blaue Zelle), `zeigeZahlen()`, `Invalidate()`, `zeigeAuswertung()` |
 | `btnLeeren` | `OnClick` | `btnLeerenClick` | `leereTabelle()` |
 | `sgrTabelle` | `OnSelectCell` | `sgrTabelleSelectCell` | `zeigeAuswahl(ACol, ARow)` |
 | `sgrTabelle` | `OnDrawCell` | `sgrTabelleDrawCell` | Zelle färben, siehe 3.3 |
@@ -123,7 +125,7 @@ Namenskonvention: englisches Typ-Präfix + deutscher Name.
 ## 6. Fehlerbehandlung
 
 Es gibt keine Texteingaben, daher keine Umwandlungsfehler. Ein Klick in die leere Tabelle
-liest kein Array, sondern zeigt einen Hinweis (`istGefuellt` wird geprüft). Die Auswertung
+liest kein Array, sondern zeigt einen Hinweis (`raster.istGefuellt()` wird geprüft). Die Auswertung
 wird nur bei gefüllter Tabelle berechnet. Die Schleifen laufen nur über die Zellen 1–10, die
 Kopfzeile/-spalte wird nicht ausgewertet. Unerwartete Ausnahmen fängt `Project1.cpp` ab und
 zeigt sie mit `Application->ShowException` an.

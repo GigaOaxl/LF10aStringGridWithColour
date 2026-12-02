@@ -36,11 +36,9 @@ __published:	// Von der IDE verwaltete Komponenten
 	void __fastcall sgrTabelleDrawCell(TObject *Sender, System::LongInt ACol,
 		System::LongInt ARow, const TRect &Rect, TGridDrawState State);
 private:	// Benutzer-Deklarationen
-	int zahlen[tabellenGroesse][tabellenGroesse];	// zahlen[zeile][spalte], ab 0
-	bool istGefuellt;	// true, sobald Zufallszahlen erzeugt wurden
-	int blaueSpalte;	// Spalte/Zeile der blauen Zelle im Grid (1..10)
-	int blaueZeile;
+	TZahlenraster raster;	// Zahlen und blaue Zelle
 	void leereTabelle();
+	void zeigeZahlen();
 	void zeigeAuswertung();
 	void zeigeAuswahl(int spalte, int zeile);
 public:		// Benutzer-Deklarationen
