@@ -15,15 +15,15 @@ const int kleinsteZufallszahl = 1;
 const int groessteZufallszahl = 100;
 
 // Farbe einer Zelle, abhängig von ihrer Zahl
-enum TZahlenFarbe
+enum class TZahlenFarbe
 {
-	zfKeine,		// keine Zahl (leere Zelle)
-	zfGruen,		// 1 bis 29
-	zfGelb,			// 30 bis 69
-	zfRot			// 70 bis 100
+	Keine,			// keine Zahl (leere Zelle)
+	Gruen,			// 1 bis 29
+	Gelb,			// 30 bis 69
+	Rot			// 70 bis 100
 };
 
-// Ordnet einer Zahl ihre Farbe zu (Zahlen außerhalb von 1..100 -> zfKeine)
+// Ordnet einer Zahl ihre Farbe zu (Zahlen außerhalb von 1..100 -> Keine)
 TZahlenFarbe farbeFuerZahl(int zahl);
 
 // Die folgenden Funktionen werten alle tabellenGroesse x tabellenGroesse Zahlen aus.

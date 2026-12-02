@@ -61,7 +61,7 @@ und Kopfspalte mit 1–10, ruft `Randomize()` auf und leert die Tabelle.
 |---------|--------------|
 | `const int tabellenGroesse = 10` | Anzahl der Spalten/Zeilen ohne Kopfzeile/-spalte |
 | `kleinsteZufallszahl = 1`, `groessteZufallszahl = 100` | Bereich der Zufallszahlen |
-| `enum TZahlenFarbe` | `zfKeine`, `zfGruen`, `zfGelb`, `zfRot` |
+| `enum class TZahlenFarbe` | `Keine`, `Gruen`, `Gelb`, `Rot` |
 | `TZahlenFarbe farbeFuerZahl(int zahl)` | 1–29 → grün, 30–69 → gelb, 70–100 → rot, sonst keine |
 | `int groessteZahl(zahlen)` | Start mit `zahlen[0][0]`, jede größere Zahl übernehmen |
 | `int kleinsteZahl(zahlen)` | wie oben mit `<` |

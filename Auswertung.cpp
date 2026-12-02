@@ -13,17 +13,17 @@ TZahlenFarbe farbeFuerZahl(int zahl)
 {
 	if (zahl >= 1 && zahl <= 29)
 	{
-		return zfGruen;
+		return TZahlenFarbe::Gruen;
 	}
 	if (zahl >= 30 && zahl <= 69)
 	{
-		return zfGelb;
+		return TZahlenFarbe::Gelb;
 	}
 	if (zahl >= 70 && zahl <= 100)
 	{
-		return zfRot;
+		return TZahlenFarbe::Rot;
 	}
-	return zfKeine;
+	return TZahlenFarbe::Keine;
 }
 //---------------------------------------------------------------------------
 // Sucht die größte Zahl: Start mit der ersten Zahl, dann jede größere übernehmen

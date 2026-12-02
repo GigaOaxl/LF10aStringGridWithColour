@@ -36,8 +36,8 @@ eigene Zeichnen von Zellen im Ereignis `OnDrawCell` des `TStringGrid`.
 | Nr.  | Anforderung (Aufgabe) | Umsetzung | Status |
 |------|-----------------------|-----------|--------|
 | Z01  | Berechnung des Durchschnitts. | `durchschnitt()`, `lblDurchschnitt` (2 Nachkommastellen) | umgesetzt, Test in der IDE offen |
-| Z02  | Zählen aller roten Zellen. | `anzahlMitFarbe(..., zfRot)`, `lblRot` | umgesetzt, Test in der IDE offen |
-| Z03  | Zählen aller grünen Zellen. | `anzahlMitFarbe(..., zfGruen)`, `lblGruen` | umgesetzt, Test in der IDE offen |
+| Z02  | Zählen aller roten Zellen. | `anzahlMitFarbe(..., TZahlenFarbe::Rot)`, `lblRot` | umgesetzt, Test in der IDE offen |
+| Z03  | Zählen aller grünen Zellen. | `anzahlMitFarbe(..., TZahlenFarbe::Gruen)`, `lblGruen` | umgesetzt, Test in der IDE offen |
 | Z04  | Anzeige der Anzahl aller geraden Zahlen. | `anzahlGerade()`, `lblGerade` | umgesetzt, Test in der IDE offen |
 | Z05  | Eine zufällige Zelle soll blau markiert werden. | bei jedem „Neue Zahlen“ neu ausgewählt | umgesetzt, Test in der IDE offen |
 

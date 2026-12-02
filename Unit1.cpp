@@ -67,8 +67,8 @@ void TfrmHaupt::zeigeAuswertung()
 	lblGroesste->Caption = L"Größte Zahl: " + IntToStr(groessteZahl(zahlen));
 	lblKleinste->Caption = L"Kleinste Zahl: " + IntToStr(kleinsteZahl(zahlen));
 	lblDurchschnitt->Caption = L"Durchschnitt: " + FormatFloat(L"0.00", durchschnitt(zahlen));
-	lblRot->Caption = L"Rote Zellen: " + IntToStr(anzahlMitFarbe(zahlen, zfRot));
-	lblGruen->Caption = L"Grüne Zellen: " + IntToStr(anzahlMitFarbe(zahlen, zfGruen));
+	lblRot->Caption = L"Rote Zellen: " + IntToStr(anzahlMitFarbe(zahlen, TZahlenFarbe::Rot));
+	lblGruen->Caption = L"Grüne Zellen: " + IntToStr(anzahlMitFarbe(zahlen, TZahlenFarbe::Gruen));
 	lblGerade->Caption = L"Gerade Zahlen: " + IntToStr(anzahlGerade(zahlen));
 }
 //---------------------------------------------------------------------------
@@ -142,9 +142,9 @@ void __fastcall TfrmHaupt::sgrTabelleDrawCell(TObject *Sender, System::LongInt A
 	{
 		switch (farbeFuerZahl(zahlen[ARow - 1][ACol - 1]))
 		{
-			case zfGruen: hintergrund = clLime;   break;
-			case zfGelb:  hintergrund = clYellow; break;
-			case zfRot:   hintergrund = clRed;    schrift = clWhite; break;
+			case TZahlenFarbe::Gruen: hintergrund = clLime;   break;
+			case TZahlenFarbe::Gelb:  hintergrund = clYellow; break;
+			case TZahlenFarbe::Rot:   hintergrund = clRed;    schrift = clWhite; break;
 			default:      break;
 		}
 	}
