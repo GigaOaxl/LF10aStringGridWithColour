@@ -19,6 +19,7 @@
 | 02.12.2026 | Unit `Auswertung` (Farben, Max/Min, Durchschnitt, Zähler), mit `g++` geprüft | Vova |
 | 02.12.2026 | Hauptformular mit Zufallszahlen, `OnDrawCell` und Auswertung | Vova |
 | 02.12.2026 | Benutzerhandbuch, technische Dokumentation, README | Vova |
+| 02.12.2026 | Umbau auf `enum class`, Klasse `TZahlenraster` und DTO `TAuswertungDto` | Alex |
 
 ## 3. Aufgabenverteilung
 

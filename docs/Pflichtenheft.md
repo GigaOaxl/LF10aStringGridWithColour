@@ -28,17 +28,17 @@ eigene Zeichnen von Zellen im Ereignis `OnDrawCell` des `TStringGrid`.
 | F04  | Button zum Erzeugen neuer Zahlen. | `btnNeueZahlen` „Neue Zahlen“ | umgesetzt, Test in der IDE offen |
 | F05  | Button zum Leeren des StringGrid. | `btnLeeren` „Tabelle leeren“ | umgesetzt, Test in der IDE offen |
 | F06  | Anzeige einer Zahl durch Mausklick. | `lblAuswahl` unter der Tabelle, Ereignis `OnSelectCell` | umgesetzt, Test in der IDE offen |
-| F07  | Ermittlung der größten Zahl. | `groessteZahl()`, `lblGroesste` | umgesetzt, Test in der IDE offen |
-| F08  | Ermittlung der kleinsten Zahl. | `kleinsteZahl()`, `lblKleinste` | umgesetzt, Test in der IDE offen |
+| F07  | Ermittlung der größten Zahl. | `werteAus().groesste`, `lblGroesste` | umgesetzt, Test in der IDE offen |
+| F08  | Ermittlung der kleinsten Zahl. | `werteAus().kleinste`, `lblKleinste` | umgesetzt, Test in der IDE offen |
 
 ### 3.2 Zusatzaufgaben
 
 | Nr.  | Anforderung (Aufgabe) | Umsetzung | Status |
 |------|-----------------------|-----------|--------|
-| Z01  | Berechnung des Durchschnitts. | `durchschnitt()`, `lblDurchschnitt` (2 Nachkommastellen) | umgesetzt, Test in der IDE offen |
-| Z02  | Zählen aller roten Zellen. | `anzahlMitFarbe(..., TZahlenFarbe::Rot)`, `lblRot` | umgesetzt, Test in der IDE offen |
-| Z03  | Zählen aller grünen Zellen. | `anzahlMitFarbe(..., TZahlenFarbe::Gruen)`, `lblGruen` | umgesetzt, Test in der IDE offen |
-| Z04  | Anzeige der Anzahl aller geraden Zahlen. | `anzahlGerade()`, `lblGerade` | umgesetzt, Test in der IDE offen |
+| Z01  | Berechnung des Durchschnitts. | `werteAus().durchschnitt`, `lblDurchschnitt` (2 Nachkommastellen) | umgesetzt, Test in der IDE offen |
+| Z02  | Zählen aller roten Zellen. | `werteAus().anzahlRot`, `lblRot` | umgesetzt, Test in der IDE offen |
+| Z03  | Zählen aller grünen Zellen. | `werteAus().anzahlGruen`, `lblGruen` | umgesetzt, Test in der IDE offen |
+| Z04  | Anzeige der Anzahl aller geraden Zahlen. | `werteAus().anzahlGerade`, `lblGerade` | umgesetzt, Test in der IDE offen |
 | Z05  | Eine zufällige Zelle soll blau markiert werden. | bei jedem „Neue Zahlen“ neu ausgewählt | umgesetzt, Test in der IDE offen |
 
 ### 3.3 Festlegungen des Teams

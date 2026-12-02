@@ -23,6 +23,17 @@ enum class TZahlenFarbe
 	Rot			// 70 bis 100
 };
 
+// DTO: alle Ergebnisse der Auswertung zur Übergabe an das Formular
+struct TAuswertungDto
+{
+	int groesste;
+	int kleinste;
+	double durchschnitt;
+	int anzahlRot;
+	int anzahlGruen;
+	int anzahlGerade;
+};
+
 // Zufallsfunktion, die eine Zahl von 0 bis bereich-1 liefert (im Formular: Random)
 typedef int (*TZufall)(int bereich);
 
@@ -41,14 +52,15 @@ public:
 	int zahl(int spalte, int zeile) const;
 	bool istBlau(int spalte, int zeile) const;
 
-	// Auswertung, nur sinnvoll bei gefülltem Raster
+	TAuswertungDto werteAus() const;	// nur sinnvoll bei gefülltem Raster
+
+private:
 	int groessteZahl() const;
 	int kleinsteZahl() const;
 	double durchschnitt() const;
 	int anzahlMitFarbe(TZahlenFarbe farbe) const;
 	int anzahlGerade() const;
 
-private:
 	int zahlen[tabellenGroesse][tabellenGroesse];	// zahlen[zeile][spalte]
 	bool gefuellt;
 	int blaueSpalte;

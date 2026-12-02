@@ -77,6 +77,19 @@ bool TZahlenraster::istBlau(int spalte, int zeile) const
 	return spalte == blaueSpalte && zeile == blaueZeile;
 }
 //---------------------------------------------------------------------------
+// Fasst alle Ergebnisse in einem DTO zusammen
+TAuswertungDto TZahlenraster::werteAus() const
+{
+	TAuswertungDto werte;
+	werte.groesste = groessteZahl();
+	werte.kleinste = kleinsteZahl();
+	werte.durchschnitt = durchschnitt();
+	werte.anzahlRot = anzahlMitFarbe(TZahlenFarbe::Rot);
+	werte.anzahlGruen = anzahlMitFarbe(TZahlenFarbe::Gruen);
+	werte.anzahlGerade = anzahlGerade();
+	return werte;
+}
+//---------------------------------------------------------------------------
 // Sucht die größte Zahl: Start mit der ersten Zahl, dann jede größere übernehmen
 int TZahlenraster::groessteZahl() const
 {

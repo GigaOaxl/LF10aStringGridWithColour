@@ -20,7 +20,7 @@ LF10aStringGridWithColour/
 ├── Unit1.h           Klassendeklaration des Hauptformulars
 ├── Unit1.dfm         Formularbeschreibung (Komponenten, Eigenschaften, Ereignisse)
 ├── Auswertung.cpp    Farben und Auswertung der Zahlen (ohne Formular)
-├── Auswertung.h      Konstanten, TZahlenFarbe und Klasse TZahlenraster
+├── Auswertung.h      Konstanten, TZahlenFarbe, TAuswertungDto und TZahlenraster
 ├── docs/             Dokumentation
 └── README.md
 ```
@@ -65,6 +65,8 @@ und Kopfspalte mit 1–10, ruft `Randomize()` auf und leert die Tabelle.
 | `fuelle(zufall)`, `leere()` | Raster mit Zufallszahlen füllen bzw. zurücksetzen |
 | `istGefuellt()`, `zahl(spalte, zeile)`, `istBlau(spalte, zeile)` | Zustand abfragen |
 | `static farbeFuerZahl(zahl)` | 1–29 → grün, 30–69 → gelb, 70–100 → rot, sonst keine |
+| `struct TAuswertungDto` | größte, kleinste, Durchschnitt, Anzahl rot, grün, gerade |
+| `werteAus()` | füllt das DTO mit den folgenden privaten Methoden |
 | `groessteZahl()` | Start mit `zahlen[0][0]`, jede größere Zahl übernehmen |
 | `kleinsteZahl()` | wie oben mit `<` |
 | `durchschnitt()` | Summe / 100 (Umwandlung nach `double` vor der Division) |

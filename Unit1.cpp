@@ -78,12 +78,13 @@ void TfrmHaupt::zeigeAuswertung()
 		lblGerade->Caption = L"Gerade Zahlen: -";
 		return;
 	}
-	lblGroesste->Caption = L"Größte Zahl: " + IntToStr(raster.groessteZahl());
-	lblKleinste->Caption = L"Kleinste Zahl: " + IntToStr(raster.kleinsteZahl());
-	lblDurchschnitt->Caption = L"Durchschnitt: " + FormatFloat(L"0.00", raster.durchschnitt());
-	lblRot->Caption = L"Rote Zellen: " + IntToStr(raster.anzahlMitFarbe(TZahlenFarbe::Rot));
-	lblGruen->Caption = L"Grüne Zellen: " + IntToStr(raster.anzahlMitFarbe(TZahlenFarbe::Gruen));
-	lblGerade->Caption = L"Gerade Zahlen: " + IntToStr(raster.anzahlGerade());
+	TAuswertungDto werte = raster.werteAus();
+	lblGroesste->Caption = L"Größte Zahl: " + IntToStr(werte.groesste);
+	lblKleinste->Caption = L"Kleinste Zahl: " + IntToStr(werte.kleinste);
+	lblDurchschnitt->Caption = L"Durchschnitt: " + FormatFloat(L"0.00", werte.durchschnitt);
+	lblRot->Caption = L"Rote Zellen: " + IntToStr(werte.anzahlRot);
+	lblGruen->Caption = L"Grüne Zellen: " + IntToStr(werte.anzahlGruen);
+	lblGerade->Caption = L"Gerade Zahlen: " + IntToStr(werte.anzahlGerade);
 }
 //---------------------------------------------------------------------------
 // Zeigt die Zahl der gewählten Zelle unter der Tabelle an
