@@ -1,0 +1,152 @@
+# Technische Dokumentation
+
+## 1. Entwicklungsumgebung
+
+| Punkt          | Wert |
+|----------------|------|
+| IDE            | Embarcadero C++Builder 12 Community Edition |
+| Framework      | VCL (Visual Component Library) |
+| Sprache        | C++ (Clang-basierter Compiler bcc32c) |
+| Zielplattform  | Windows 32 Bit |
+| Versionsverwaltung | Git / GitHub |
+
+## 2. Projektaufbau
+
+```
+LF10aStringGridWithColour/
+├── Project1.cbproj   Projektdatei (C++Builder)
+├── Project1.cpp      Hauptprogramm (WinMain)
+├── Unit1.cpp         Ereignishandler des Hauptformulars
+├── Unit1.h           Klassendeklaration des Hauptformulars
+├── Unit1.dfm         Formularbeschreibung (Komponenten, Eigenschaften, Ereignisse)
+├── Auswertung.cpp    Farben und Auswertung der Zahlen (ohne Formular)
+├── Auswertung.h      Konstanten, TZahlenFarbe und Funktionen der Auswertung
+├── docs/             Dokumentation
+└── README.md
+```
+
+Quelltexte (`.cpp`, `.h`) sind wie bei C++Builder üblich als UTF-8 mit BOM und CRLF gespeichert.
+Texte mit Umlauten stehen im Code als `L"..."` (Unicode-Literal). Die `.exe` wird statisch
+gelinkt (`UsePackages = false`, `DynamicRTL = false`) und läuft daher auch auf Rechnern ohne
+C++Builder.
+
+## 3. Units und Klassen
+
+### 3.1 Hauptformular `TfrmHaupt` (`Unit1`)
+
+Abgeleitet von `TForm`. Die Komponenten (Abschnitt 4) sind `__published`-Member.
+
+**Private Daten**
+
+| Member | Zweck |
+|--------|-------|
+| `int zahlen[10][10]` | die Zufallszahlen, `zahlen[zeile][spalte]` ab 0 (im Grid ab 1, wegen Kopfzeile/-spalte) |
+| `bool istGefuellt` | `true`, sobald „Neue Zahlen“ geklickt wurde |
+| `int blaueSpalte`, `blaueZeile` | Position der blauen Zelle im Grid (1–10), `0` = keine |
+
+**Private Methoden**
+
+| Methode | Zweck |
+|---------|-------|
+| `leereTabelle()` | Leert alle Zellen, setzt `zahlen` auf 0, `istGefuellt = false`, keine blaue Zelle, Labels auf „-“ |
+| `zeigeAuswertung()` | Schreibt größte/kleinste Zahl, Durchschnitt und Zähler in die Labels (oder „-“) |
+| `zeigeAuswahl(int spalte, int zeile)` | Schreibt die Zahl der gewählten Zelle in `lblAuswahl` |
+
+Der Konstruktor setzt `ColCount`/`RowCount` auf `tabellenGroesse + 1`, beschriftet Kopfzeile
+und Kopfspalte mit 1–10, ruft `Randomize()` auf und leert die Tabelle.
+
+### 3.2 Unit `Auswertung` (ohne Formular)
+
+| Element | Beschreibung |
+|---------|--------------|
+| `const int tabellenGroesse = 10` | Anzahl der Spalten/Zeilen ohne Kopfzeile/-spalte |
+| `kleinsteZufallszahl = 1`, `groessteZufallszahl = 100` | Bereich der Zufallszahlen |
+| `enum TZahlenFarbe` | `zfKeine`, `zfGruen`, `zfGelb`, `zfRot` |
+| `TZahlenFarbe farbeFuerZahl(int zahl)` | 1–29 → grün, 30–69 → gelb, 70–100 → rot, sonst keine |
+| `int groessteZahl(zahlen)` | Start mit `zahlen[0][0]`, jede größere Zahl übernehmen |
+| `int kleinsteZahl(zahlen)` | wie oben mit `<` |
+| `double durchschnitt(zahlen)` | Summe / 100 (Umwandlung nach `double` vor der Division) |
+| `int anzahlMitFarbe(zahlen, farbe)` | zählt Zahlen mit `farbeFuerZahl(zahl) == farbe` |
+| `int anzahlGerade(zahlen)` | zählt Zahlen mit `zahl % 2 == 0` |
+
+Die Unit braucht keine VCL und lässt sich deshalb auch ohne C++Builder testen, z. B. unter
+Linux mit `g++` und einem kleinen Testprogramm (geprüft am 02.12.2026: Farbgrenzen 0/1/29/30/
+69/70/100/101, Tabelle 1–100 → max 100, min 1, Durchschnitt 50,5, 29 grün, 31 rot, 50 gerade).
+
+### 3.3 Färben der Zellen (`OnDrawCell`)
+
+`DefaultDrawing` bleibt `true`: Das StringGrid zeichnet jede Zelle zuerst selbst und ruft dann
+`sgrTabelleDrawCell` auf. Für Zellen mit Zahl (nicht Kopfzeile/-spalte, Tabelle gefüllt) wird
+dort darübergemalt:
+
+1. Farbe bestimmen: blaue Zelle → `clBlue`, sonst nach `farbeFuerZahl()` `clLime` / `clYellow` /
+   `clRed`. Auf Blau und Rot ist die Schrift weiß, sonst schwarz.
+2. `Canvas->FillRect(Rect)` füllt den Hintergrund.
+3. `Canvas->TextRect(...)` schreibt die Zahl zentriert.
+4. Ist die Zelle gewählt (`State.Contains(gdSelected)`), zeichnet `FrameRect` einen schwarzen
+   Rahmen.
+
+Nach „Neue Zahlen“ und „Tabelle leeren“ ruft das Programm `sgrTabelle->Invalidate()` auf,
+damit alle Zellen neu gezeichnet werden.
+
+## 4. Komponenten
+
+Namenskonvention: englisches Typ-Präfix + deutscher Name.
+
+| Name | Typ | Wichtige Eigenschaften | Zweck |
+|------|-----|------------------------|-------|
+| `frmHaupt` | `TForm` | `Caption = "Farbiges Zahlenraster"`, `Position = poScreenCenter` | Hauptfenster |
+| `sgrTabelle` | `TStringGrid` | `ColCount = 11`, `RowCount = 11`, `FixedCols = 1`, `FixedRows = 1`, `DefaultColWidth = 40`, `DefaultRowHeight = 30`, `ScrollBars = ssNone` | Tabelle 10 × 10 |
+| `btnNeueZahlen` | `TButton` | `Caption = "Neue Zahlen"` | Zufallszahlen erzeugen |
+| `btnLeeren` | `TButton` | `Caption = "Tabelle leeren"` | Tabelle leeren |
+| `lblAuswahl` | `TLabel` | `Caption = "Gewählte Zahl: -"` | Zahl der gewählten Zelle |
+| `lblLegende` | `TLabel` | Text mit den Farbbereichen | Legende |
+| `lblAuswertung` | `TLabel` | `Caption = "Auswertung"`, fett | Überschrift |
+| `lblGroesste` | `TLabel` | `Caption = "Größte Zahl: -"` | größte Zahl |
+| `lblKleinste` | `TLabel` | `Caption = "Kleinste Zahl: -"` | kleinste Zahl |
+| `lblDurchschnitt` | `TLabel` | `Caption = "Durchschnitt: -"` | Durchschnitt |
+| `lblRot` | `TLabel` | `Caption = "Rote Zellen: -"` | Anzahl rot |
+| `lblGruen` | `TLabel` | `Caption = "Grüne Zellen: -"` | Anzahl grün |
+| `lblGerade` | `TLabel` | `Caption = "Gerade Zahlen: -"` | Anzahl gerade |
+| `btnSchliessen` | `TBitBtn` | `Kind = bkClose`, `Caption = "&Schließen"` | Programm beenden |
+
+## 5. Ereignisse
+
+| Komponente | Ereignis | Handler | Ablauf |
+|------------|----------|---------|--------|
+| `btnNeueZahlen` | `OnClick` | `btnNeueZahlenClick` | 100 × `Random(100) + 1` in `zahlen` und `Cells`, blaue Zelle mit `Random(10) + 1` wählen, `Invalidate()`, `zeigeAuswertung()` |
+| `btnLeeren` | `OnClick` | `btnLeerenClick` | `leereTabelle()` |
+| `sgrTabelle` | `OnSelectCell` | `sgrTabelleSelectCell` | `zeigeAuswahl(ACol, ARow)` |
+| `sgrTabelle` | `OnDrawCell` | `sgrTabelleDrawCell` | Zelle färben, siehe 3.3 |
+| `btnSchliessen` | – | – | `Kind = bkClose` schließt das Formular von selbst, kein Handler nötig |
+
+## 6. Fehlerbehandlung
+
+Es gibt keine Texteingaben, daher keine Umwandlungsfehler. Ein Klick in die leere Tabelle
+liest kein Array, sondern zeigt einen Hinweis (`istGefuellt` wird geprüft). Die Auswertung
+wird nur bei gefüllter Tabelle berechnet. Die Schleifen laufen nur über die Zellen 1–10, die
+Kopfzeile/-spalte wird nicht ausgewertet. Unerwartete Ausnahmen fängt `Project1.cpp` ab und
+zeigt sie mit `Application->ShowException` an.
+
+## 7. Tests
+
+| Nr. | Testfall | Eingabe | Erwartetes Ergebnis | Ergebnis |
+|-----|----------|---------|---------------------|----------|
+| T01 | Programmstart | – | Fenster „Farbiges Zahlenraster“, Tabelle leer, Kopfzeile/-spalte 1–10, Auswertung „-“ | |
+| T02 | Neue Zahlen | Klick „Neue Zahlen“ | alle 100 Zellen mit Zahlen 1–100 gefüllt | |
+| T03 | Farben | nach T02 | 1–29 grün, 30–69 gelb, 70–100 rot (Stichproben an Grenzwerten, z. B. 29/30, 69/70) | |
+| T04 | Blaue Zelle | nach T02 | genau eine Zelle blau mit weißer Schrift | |
+| T05 | Neue Zahlen erneut | noch einmal klicken | andere Zahlen, blaue Zelle meist an anderer Stelle | |
+| T06 | Neustart | Programm zweimal starten, je „Neue Zahlen“ | unterschiedliche Zahlen (`Randomize`) | |
+| T07 | Größte / kleinste Zahl | nach T02 | Werte stimmen mit der Tabelle überein | |
+| T08 | Durchschnitt | nach T02 | Wert zwischen 1 und 100, 2 Nachkommastellen mit Komma | |
+| T09 | Rote / grüne Zellen | nach T02 | stimmt mit Abzählen überein (blaue Zelle nach ihrer Zahl mitzählen) | |
+| T10 | Gerade Zahlen | nach T02 | stimmt mit Abzählen überein | |
+| T11 | Zahl per Klick | Klick auf Spalte 3 / Zeile 5 | „Gewählte Zahl: … (Spalte 3, Zeile 5)“, Zelle schwarz umrandet | |
+| T12 | Pfeiltasten | Pfeiltasten | Anzeige und Rahmen folgen der Auswahl | |
+| T13 | Klick in leere Tabelle | Start, dann Zelle anklicken | Hinweis „zuerst neue Zahlen erzeugen“, kein Absturz | |
+| T14 | Tabelle leeren | Klick „Tabelle leeren“ | alle Zellen leer und weiß, Auswertung „-“ | |
+| T15 | Programm beenden | Klick „Schließen“ | Programm wird beendet | |
+
+Die Funktionen der Unit `Auswertung` (T03, T07–T10) sind bereits mit `g++` geprüft
+(02.12.2026); in der IDE steht der Test noch aus.
